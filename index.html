@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- PAGE TRANSITION LOADER --- */
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-ring {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(56, 189, 248, 0.2);
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 14px;
+        }
+
+        .loader-text {
+            font-size: 14px;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- MAIN CONTENT --- */
+        #main-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Top Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+        }
+
+        /* Main Wrapper */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            padding: 40px 20px;
+        }
+
+        /* Content Card */
+        .card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 36px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 14px;
+            color: #f8fafc;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        /* --- UNIFIED NATIVE BANNER + BUTTON --- */
+        .native-ad-card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .native-ad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .ad-tag {
+            background: rgba(56, 189, 248, 0.15);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #38bdf8;
+        }
+
+        .native-ad-slot {
+            width: 100%;
+            min-height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .native-ad-slot > div {
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-ad-enter {
+            width: 100%;
+            padding: 13px 24px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-ad-enter:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Transition Loader when opening Main Page -->
+    <div id="page-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Preparing main page...</div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <nav>
+            <div class="logo">MyWebsite</div>
+            <a href="index.html" class="btn-back">&larr; Replay Loading</a>
+        </nav>
+
+        <main>
+            <!-- MAIN CARD -->
+            <div class="card">
+                <span class="badge">Loaded Successfully</span>
+                <h1>Welcome to the Main Page!</h1>
+                <p>
+
+                </p>
+            </div>
+
+            <!-- UNIFIED NATIVE BANNER + BUTTON -->
+            <aside class="native-ad-card" aria-label="Sponsored Content">
+                <div class="native-ad-header">
+                    <span>Recommended For You</span>
+                    <span class="ad-tag">Sponsored</span>
+                </div>
+
+                <div class="native-ad-slot" id="native-ad-slot">
+                    <div><script data-cfasync="false" async type="text/javascript" src="//pd.warkedmalie.com/tfkYRujAwbS9bFqqJ/137861"></script></div>
+                </div>
+
+                <button type="button" class="btn-ad-enter" id="btn-ad-enter" onclick="enterAd()">
+                    Open Sponsor Link &rarr;
+                </button>
+            </aside>
+        </main>
+    </div>
+
+    <script>
+        // Ganti URL cadangan jika ingin mengarahkan ke direct link / halaman tertentu saat iklan belum memuat tautan
+        const FALLBACK_AD_URL = 'https://asiafilm.org/4/6b3e5f8d158c7e7553423fcaa8e1c300';
+
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            const mainContent = document.getElementById('main-content');
+
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                mainContent.classList.add('visible');
+            }, 1200);
+        });
+
+        function enterAd() {
+            const adSlot = document.getElementById('native-ad-slot');
+            const renderedLink = adSlot ? adSlot.querySelector('a[href]') : null;
+
+            if (renderedLink && renderedLink.href && !renderedLink.href.startsWith('javascript:')) {
+                window.open(renderedLink.href, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            window.open(FALLBACK_AD_URL, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+   <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4717968,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4717968&101" alt="web statistics" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+</body>
+</html>
